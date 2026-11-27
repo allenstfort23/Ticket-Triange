@@ -1,6 +1,5 @@
 package com.tickettriage.ticket_triage;
 
-import com.tickettriage.ticket_triage.ticket.Ticket;
 import com.tickettriage.ticket_triage.ticket.TicketRepository;
 import org.springframework.stereotype.Service;
 
@@ -14,12 +13,11 @@ public class TicketService {
     }
 
     public void submit(TicketRequest request) {
-        Ticket ticket = new Ticket(
+        ticketRepository.insertIfAbsent(
                 request.externalId(),
                 request.subject(),
                 request.body()
         );
 
-        ticketRepository.save(ticket);
     }
 }
